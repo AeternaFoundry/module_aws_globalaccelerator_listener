@@ -9,6 +9,10 @@ Required:
         - to_port (optional)
 Optional:
     - client_affinity
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +22,11 @@ EOT
     port_range = list(object({
       from_port = optional(number)
       to_port   = optional(number)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

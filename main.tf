@@ -12,5 +12,14 @@ resource "aws_globalaccelerator_listener" "globalaccelerator_listeners" {
       to_port   = port_range.value.to_port
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
